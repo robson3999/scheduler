@@ -19,4 +19,13 @@
     <strong class="block font-medium mb-1">Description:</strong>
     <%= schedule.description %>
   </div>
+  
+  <div>
+    <strong class="block font-medium mb-1">Calendar:</strong>
+    <div data-controller="calendar" class="mt-2"
+         data-calendar-shifts-value="<%= h(schedule.shifts.includes(:user).map { |s| { id: s.id, start_time: s.start_time&.iso8601, end_time: s.end_time&.iso8601, user_name: s.user&.name } }.to_json) %>">
+      <!-- Calendar will render here via Stimulus -->
+    </div>
+  </div>
+
 </div>
